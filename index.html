@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en-za">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Together We Can Stop Cyberbullying</title>
+  <meta name="description" content="A youth-friendly South African awareness campaign about cyberbullying: learn, meet the characters, get help, and take action." />
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --blue: #2563eb;         
+      --blue-600: #1d4ed8;
+      --green: #10b981;        
+      --green-700: #059669;
+      --bg: #0b1220;           
+      --surface: #0f172a;     
+      --muted: #94a3b8;      
+      --text: #e2e8f0;         
+      --warning: #f97316;      
+      --danger: #ef4444;       
+      --ring: rgba(37, 99, 235, 0.35);
+      --grad: radial-gradient(1200px 600px at 70% -10%, rgba(37, 99, 235, 0.4), transparent),
+              radial-gradient(800px 400px at -10% 20%, rgba(16, 185, 129, 0.25), transparent);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      background-image: var(--grad);
+      line-height: 1.6;
+    }
+
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+    section { padding: 64px 0; }
+
+    :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 12px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(140%) blur(8px);
+      background: color-mix(in oklab, var(--surface) 80%, transparent);
+      border-bottom: 1px solid rgba(148,163,184,0.12);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .logo { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, var(--blue), var(--green)); display: grid; place-items: center; font-weight: 800; }
+    .brand span { font-weight: 800; letter-spacing: 0.2px; }
+
+    .links { display: none; gap: 18px; }
+    .links a { color: var(--text); text-decoration: none; font-weight: 600; opacity: 0.9; }
+    .links a:hover { opacity: 1; }
+
+    .menu-btn { background: none; border: 1px solid rgba(148,163,184,0.2); color: var(--text); padding: 8px 10px; border-radius: 10px; display: grid; place-items: center; }
+    .menu { display: none; }
+
+    @media (min-width: 900px) {
+      .links { display: flex; }
+      .menu-btn { display: none; }
+    }
+
+    .drawer { position: fixed; inset: 0 0 auto auto; top: 54px; width: 100%; background: var(--surface); transform: translateY(-8px); opacity: 0; pointer-events: none; transition: 200ms ease; border-bottom: 1px solid rgba(148,163,184,0.12); }
+    .drawer.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .drawer .container { display: grid; padding: 12px 0; }
+    .drawer a { padding: 14px 4px; color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(148,163,184,0.12); }
+
+    .hero { padding: 72px 0 40px; position: relative; }
+    .eyebrow { color: var(--green); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.88rem; }
+    h1 { font-family: Poppins, Inter, system-ui, sans-serif; font-size: clamp(1.9rem, 4.8vw, 3rem); line-height: 1.12; margin: 10px 0 12px; }
+    .sub { color: var(--muted); font-size: clamp(1rem, 2.8vw, 1.15rem); margin-bottom: 24px; }
+
+    .cta-row { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 520px; }
+    .btn { appearance: none; border: none; border-radius: 14px; padding: 14px 16px; font-weight: 700; cursor: pointer; text-decoration: none; text-align: center; }
+    .btn.primary { background: linear-gradient(135deg, var(--blue), var(--green)); color: white; }
+    .btn.secondary { background: #111827; color: var(--text); border: 1px solid rgba(148,163,184,0.18); }
+
+    @media (min-width: 560px) { .cta-row { grid-template-columns: repeat(3, 1fr); } }
+
+    .hero-card {
+      margin-top: 28px; background: linear-gradient(180deg, rgba(37,99,235,0.12), rgba(16,185,129,0.12));
+      border: 1px dashed rgba(148,163,184,0.28); border-radius: 18px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .chat { background: #0b1022; border-radius: 16px; padding: 12px; display: grid; gap: 8px; }
+    .bubble { max-width: 78%; padding: 10px 12px; border-radius: 16px; font-size: 0.95rem; }
+    .bubble.me { background: rgba(37,99,235,0.25); justify-self: end; border: 1px solid rgba(37,99,235,0.35); }
+    .bubble.them { background: rgba(16,185,129,0.22); border: 1px solid rgba(16,185,129,0.35); }
+    .mock { background: #0b1022; border-radius: 16px; display: grid; place-items: center; padding: 16px; border: 1px dashed rgba(148,163,184,0.2); color: var(--muted); font-size: 0.9rem; text-align: center; }
+    .section-title { font-family: Poppins, Inter, sans-serif; font-size: clamp(1.4rem, 3.2vw, 2rem); margin: 0 0 10px; }
+    .section-sub { color: var(--muted); margin: 0 0 22px; }
+    .icon-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 680px) { .icon-grid { grid-template-columns: repeat(3, 1fr); } }
+    .icon-card { background: var(--surface); border: 1px solid rgba(148,163,184,0.12); border-radius: 16px; padding: 16px; display: grid; gap: 8px; }
+    .icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(37,99,235,0.16); }
+
+    .stat { margin-top: 14px; background: linear-gradient(90deg, rgba(249,115,22,0.22), rgba(239,68,68,0.22)); border: 1px solid rgba(239,68,68,0.35); border-radius: 14px; padding: 14px; }
+    .stat strong { font-size: 1.1rem; }
+
+    .card-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 820px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .persona { position: relative; overflow: clip; border-radius: 18px; background: var(--surface); border: 1px solid rgba(148,163,184,0.12); }
+    .persona .media { aspect-ratio: 16/10; background: linear-gradient(135deg, rgba(37,99,235,0.25), rgba(16,185,129,0.25)); display: grid; place-items: center; color: #cbd5e1; }
+    .persona .content { padding: 16px; }
+    .tag { display: inline-block; font-size: 0.8rem; padding: 6px 10px; border-radius: 999px; background: rgba(37,99,235,0.16); border: 1px solid rgba(37,99,235,0.3); margin-bottom: 8px; font-weight: 700; }
+    details.persona summary { cursor: pointer; list-style: none; }
+    details.persona summary::-webkit-details-marker { display: none; }
+    .more { color: var(--muted); font-size: 0.95rem; }
+
+    .split { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 840px) { .split { grid-template-columns: repeat(3, 1fr); } }
+    .panel { background: var(--surface); border: 1px solid rgba(148,163,184,0.12); border-radius: 16px; padding: 16px; }
+    .panel.victim { border-left: 4px solid var(--blue); }
+    .panel.bully { border-left: 4px solid var(--danger); }
+    .panel.society { border-left: 4px solid var(--green); }
+
+    .tips { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 740px) { .tips { grid-template-columns: repeat(3, 1fr); } }
+    .tip { border-radius: 16px; border: 1px solid rgba(148,163,184,0.12); overflow: clip; }
+    .tip .hd { padding: 12px 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+    .tip .bd { padding: 14px; background: var(--surface); }
+    .hd.do { background: rgba(16,185,129,0.22); border-bottom: 1px solid rgba(16,185,129,0.35); }
+    .hd.dont { background: rgba(239,68,68,0.22); border-bottom: 1px solid rgba(239,68,68,0.35); }
+    .hd.report { background: rgba(37,99,235,0.22); border-bottom: 1px solid rgba(37,99,235,0.35); }
+
+    .help { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 860px) { .help { grid-template-columns: 1.1fr 1fr; } }
+
+    .helplines { background: var(--surface); border: 1px solid rgba(148,163,184,0.12); border-radius: 16px; padding: 16px; display: grid; gap: 10px; }
+    .call { display: flex; gap: 12px; align-items: center; justify-content: space-between; background: #0b1022; border: 1px solid rgba(148,163,184,0.2); padding: 12px; border-radius: 12px; }
+    .call a { text-decoration: none; color: white; font-weight: 800; background: linear-gradient(135deg, var(--blue), var(--green)); padding: 10px 12px; border-radius: 10px; }
+
+    .bot { background: var(--surface); border: 1px solid rgba(148,163,184,0.12); border-radius: 16px; padding: 16px; display: grid; gap: 10px; }
+    .chatlog { background: #0b1022; border-radius: 12px; padding: 12px; display: grid; gap: 8px; max-height: 320px; overflow: auto; }
+    .msg { max-width: 78%; font-size: 0.95rem; padding: 10px 12px; border-radius: 14px; }
+    .msg.user { justify-self: end; background: rgba(37,99,235,0.25); border: 1px solid rgba(37,99,235,0.35); }
+    .msg.bot { background: rgba(16,185,129,0.22); border: 1px solid rgba(16,185,129,0.35); }
+    .bot input[type="text"] { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.25); background: #0b1022; color: var(--text); }
+    .bot .row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+    .bot button { border: none; border-radius: 12px; padding: 10px 14px; font-weight: 800; background: linear-gradient(135deg, var(--blue), var(--green)); color: white; cursor: pointer; }
+
+    .about { background: linear-gradient(180deg, rgba(37,99,235,0.08), rgba(16,185,129,0.08)); border: 1px solid rgba(148,163,184,0.12); border-radius: 16px; padding: 16px; }
+
+    footer { padding: 36px 0; border-top: 1px solid rgba(148,163,184,0.12); background: color-mix(in oklab, var(--surface) 90%, transparent); }
+    .foot { display: grid; gap: 10px; align-items: center; justify-items: center; text-align: center; }
+    .social { display: flex; gap: 12px; }
+    .iconbtn { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: #0b1022; border: 1px solid rgba(148,163,184,0.2); color: var(--text); text-decoration: none; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .persona, .icon-card, .panel, .tip, .helplines, .bot { transition: transform 220ms ease, box-shadow 220ms ease; }
+      .persona:hover, .icon-card:hover, .panel:hover, .tip:hover, .helplines:hover, .bot:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Primary">
+      <a class="brand" href="#home">
+        <span class="logo" aria-hidden="true">UFH</span>
+        <span>Social Media In Society</span>
+      </a>
+      <nav class="links" aria-label="Site">
+        <a href="#what">What is it?</a>
+        <a href="#personas">Meet the Characters</a>
+        <a href="#consequences">Consequences</a>
+        <a href="#action">Take Action</a>
+        <a href="#help">Get Help</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">☰</button>
+    </div>
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Mobile menu">
+      <div class="container">
+        <a href="#what" onclick="closeDrawer()">What is it?</a>
+        <a href="#personas" onclick="closeDrawer()">Meet the Characters</a>
+        <a href="#consequences" onclick="closeDrawer()">Consequences</a>
+        <a href="#action" onclick="closeDrawer()">Take Action</a>
+        <a href="#help" onclick="closeDrawer()">Get Help</a>
+        <a href="#about" onclick="closeDrawer()">About</a>
+      </div>
+    </div>
+  </header>
+  <main id="home" class="hero">
+    <div class="container">
+      <div class="eyebrow">South African Schools Campaign</div>
+      <h1>Cyberbullying Hurts. Together We Can Stop It.</h1>
+      <p class="sub">Be kind online. <strong>Report.</strong> <strong>Support.</strong> <strong>Stand up.</strong></p>
+
+      <div class="cta-row" role="group" aria-label="Quick actions">
+        <a class="btn primary" href="#what">What is Cyberbullying?</a>
+        <a class="btn secondary" href="#personas">Meet the Characters</a>
+        <a class="btn secondary" href="#help">Get Help Now</a>
+      </div>
+
+      <div class="hero-card" aria-label="WhatsApp style mockup">
+        <div class="chat" aria-live="polite">
+          <div class="bubble them">New WhatsApp group: <strong>“Grade 9 Netball memes”</strong></div>
+          <div class="bubble me">Guys, not cool. Let's be kind. 💬</div>
+          <div class="bubble them">Remember: words online still hurt in real life.</div>
+        </div>
+        <div class="mock"><img src="images/stop bulling me.webp"></div>
+      </div>
+    </div>
+  </main>
+  <section id="what">
+    <div class="container">
+      <h2 class="section-title">What is Cyberbullying?</h2>
+      <p class="section-sub">Cyberbullying is when someone uses phones, WhatsApp, or social media to embarrass, hurt, or threaten others.</p>
+
+      <div class="icon-grid" role="list">
+        <article class="icon-card" role="listitem">
+          <div class="icon" aria-hidden="true">📱</div>
+          <h3>Hurtful WhatsApp groups</h3>
+          <p>Excluding, mocking, or sharing embarrassing pics or voice notes without consent.</p>
+        </article>
+        <article class="icon-card" role="listitem">
+          <div class="icon" aria-hidden="true">🎭</div>
+          <h3>Fake TikTok/Instagram accounts</h3>
+          <p>Impersonation, posting memes to shame someone, or catfishing classmates.</p>
+        </article>
+        <article class="icon-card" role="listitem">
+          <div class="icon" aria-hidden="true">🎙️</div>
+          <h3>Rumours via voice notes</h3>
+          <p>Forwarding edited VNs or spreading lies across classes and groups.</p>
+        </article>
+      </div>
+
+      <div class="stat" role="note">
+        <strong>Did you know?</strong> Around <strong>1 in 3</strong> SA teens has experienced cyberbullying. Use your voice to change the stat.
+      </div>
+    </div>
+  </section>
+
+  <section id="personas">
+    <div class="container">
+      <h2 class="section-title">Meet the Characters</h2>
+      <p class="section-sub">Tap a picture to Read More.</p>
+
+      <div class="card-grid">
+        <details class="persona" open>
+          <summary>
+            <div class="media" aria-label="AI-style illustration placeholder"> <img src="images/thandiii.webp"></div>
+          </summary>
+          <div class="content">
+            <span class="tag">Thandi • Victim</span>
+            <h3>Age 15 • Grade 9 • Township high school</h3>
+            <p class="more">Thandi Mokoena is a 15-year-old Grade 9 learner at a township high school. She loves netball and is generally quiet, kind, and sensitive, with a small circle of friends. After her team lost a match, there were memes and jokes about her that circulated in a WhatsApp group and WhatsApp statuses about her loss.This left her feeling humiliated, anxious, and ashamed. 
+      She started skipping school to avoid embarrassment, 
+      which caused her marks to drop and her self-esteem to suffer.
+       Thandi now struggles with trust and finds it hard to open up to adults about her pain.
+        She needs a supportive environment, confidence-building opportunities, 
+        and guidance on coping with cyberbullying.</p>
+          </div>
+        </details>
+        <details class="persona">
+          <summary>
+            <div class="media" aria-label="AI-style illustration placeholder"><img src="images/DLamini.jpg"></div>
+          </summary>
+          <div class="content">
+            <span class="tag" style="background: rgba(239,68,68,0.22); border-color: rgba(239,68,68,0.35);">Siyabonga • Bully</span>
+            <h3>Age 16 • Grade 10 • Urban high school</h3>
+            <p class="more">Siyabonga Dlamini is a 16-year-old Grade 10 learner at an urban high school. He is outgoing, confident, and he enjoys making people laugh and often craves attention on social media. He was the one who posted the memes about Thandi on a WhatsApp group which led to many people sharing it on their statuses, with the reason of seeking likes and popularity, without realising the emotional harm he was causing. When teachers got involved, he almost faced suspension and many of his friends pulled away from him. This experience taught him that online actions have real-life consequences. Siyabonga struggles with empathy and relies heavily on online validation but now needs support in learning positive ways to use humour and understand the impact of his behaviour.</a></p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="consequences">
+    <div class="container">
+      <h2 class="section-title">Consequences of Cyberbullying</h2>
+      <p class="section-sub">It affects everyone the victim, the person who bullies, and the whole school.</p>
+
+      <div class="split">
+        <div class="panel victim">
+          <h3>Victims</h3>
+          <ul>
+            <li>Anxiety and depression</li>
+            <li>Skipping school to avoid shame</li>
+            <li>Drop in marks and motivation</li>
+          </ul>
+        </div>
+        <div class="panel bully">
+          <h3>Bullies</h3>
+          <ul>
+            <li>Disciplinary action or suspension</li>
+            <li>Possible criminal charges</li>
+            <li>Damaged reputation and friendships</li>
+          </ul>
+        </div>
+        <div class="panel society">
+          <h3>School & Society</h3>
+          <ul>
+            <li>Broken trust and friendship circles</li>
+            <li>Unsafe school climate</li>
+            <li>Normalising harmful behaviour</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="action">
+    <div class="container">
+      <h2 class="section-title">Take Action What You Can Do</h2>
+      <p class="section-sub">Quick “Do & Don’t” tips inspired by TikTok cards.</p>
+
+      <div class="tips">
+        <div class="tip">
+          <div class="hd report">Report</div>
+          <div class="bd">
+            <ul>
+              <li>Tell a teacher, principal, or parent.</li>
+              <li>Report posts on WhatsApp/Instagram/TikTok.</li>
+              <li>Save screenshots as evidence.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tip">
+          <div class="hd do">Support</div>
+          <div class="bd">
+            <ul>
+              <li>Check in with friends who are targeted.</li>
+              <li>Stand up kindly in group chats.</li>
+              <li>Include people who are left out.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tip">
+          <div class="hd dont">Think Before You Post</div>
+          <div class="bd">
+            <ul>
+              <li>If it would hurt offline, it hurts online.</li>
+              <li>Don’t forward rumours or edited VNs.</li>
+              <li>Ask for consent before sharing pics.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="help">
+    <div class="container">
+      <h2 class="section-title">Get Help</h2>
+      <p class="section-sub">You are not alone. Reach out now.</p>
+
+      <div class="help">
+        <div class="helplines" aria-label="Helpline cards">
+          <h3>South African Resources</h3>
+          <div class="call">
+            <div>
+              <strong>Childline South Africa</strong><br>
+              <small>24/7 Helpline</small>
+            </div>
+            <a href="tel:0800055555" aria-label="Call Childline South Africa">Call 0800 055 555</a>
+          </div>
+          <div class="call">
+            <div>
+              <strong>SADAG</strong><br>
+              <small>Mental Health Helpline</small>
+            </div>
+            <a href="tel:0800567567" aria-label="Call SADAG">Call 0800 567 567</a>
+          </div>
+          <div class="call">
+            <div>
+              <strong>StopBullying.gov.za</strong><br>
+              <small>Learn your rights & report</small>
+            </div>
+            <a href="https://www.google.com/search?q=StopBullying.gov.za" target="_blank" rel="noopener">Visit Site</a>
+          </div>
+        </div>
+
+        <div class="bot" aria-label="Chatbot style FAQ">
+          <h3>What should I do if I’m bullied online?</h3>
+          <div id="chatlog" class="chatlog" aria-live="polite">
+            <div class="msg bot">Hi! I can help with quick tips. Try asking: “What should I do now?”, “How do I report?”, or “How can I support a friend?”</div>
+          </div>
+          <div class="row">
+            <input id="userInput" type="text" placeholder="Type a question…" aria-label="Your question" />
+            <button id="sendBtn">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About the Campaign & AI Use</h2>
+      <div class="about">
+        <p>We created this campaign to raise awareness about cyberbullying in South African schools. Our goal is to help learners recognise harmful behaviour and take positive action report, support, and stand up.</p>
+        <p><em>AI usage statement:</em> We used AI tools but we wrote and edited all content in our own words to make sure it fits local learners and school contexts.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div class="social" aria-label="Social media links">
+        <a class="iconbtn" href="#" aria-label="TikTok">
+          
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.9 3c.4 2.2 1.8 3.9 3.9 4.3v3.2a7.06 7.06 0 0 1-3.9-1.1v5.9a5.3 5.3 0 1 1-5.3-5.3c.3 0 .7 0 1 .1v3.1a2.2 2.2 0 1 0 2.2 2.2V3h2.1z"/></svg>
+        </a>
+        <a class="iconbtn" href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></svg>
+        </a>
+        <a class="iconbtn" href="#" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.4 20.6L2 22l1.5-.3A11 11 0 1 0 20.5 3.5zM6.9 18.4l-.3.2.2-.3c.2-.5.6-1.5.7-1.7 0-.1 0-.1-.1-.2A6.4 6.4 0 0 1 5.4 12c0-3.6 2.9-6.5 6.5-6.5 3.6 0 6.5 2.9 6.5 6.5s-2.9 6.5-6.5 6.5c-1.1 0-2.2-.3-3.2-.8-.2-.1-.7 0-1.8.7z"/></svg>
+        </a>
+      </div>
+      <div>
+        Created by <strong>Mfihlakalo and Sphokuhle</strong>, Year<strong>1st Year</strong>, <strong>University of Forthare</strong>
+      </div>
+      <small>“Together we can stop cyberbullying.”</small>
+    </div>
+  </footer>
+
+  <script>
+    
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('drawer');
+    function closeDrawer(){ drawer.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+    menuBtn.addEventListener('click', () => {
+      const open = drawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    
+    const chatlog = document.getElementById('chatlog');
+    const input = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    const replies = [
+      { k: ['report','teacher','principal','platform','whatsapp','instagram','tiktok'], v: `1) Take a screenshot. 2) Block the account. 3) Report on the app. 4) Tell a trusted adult (teacher/parent). 5) If it’s serious or threatening, keep evidence and speak to the school or SAPS.` },
+      { k: ['what','do','now','help'], v: `Breathe. You are not alone. Mute the chat, don’t respond with anger, save proof, and reach out to a trusted adult. You can also call Childline (0800 055 555) or SADAG (0800 567 567).` },
+      { k: ['friend','support','bystander'], v: `Check in privately: “I’m here for you.” Don’t forward harmful content. Report the post. Invite them to sit with you or join your group. Small actions matter.` },
+      { k: ['legal','police','charge','law'], v: `Serious cases (threats, harassment, non‑consensual images) may be crimes. Save evidence and speak to a trusted adult and the school. You can also contact SAPS for guidance.` },
+    ];
+
+    function addMsg(text, who='bot'){
+      const m = document.createElement('div');
+      m.className = `msg ${who}`;
+      m.textContent = text;
+      chatlog.appendChild(m);
+      chatlog.scrollTop = chatlog.scrollHeight;
+    }
+
+    function respond(q){
+      const Q = q.toLowerCase();
+      
+      let best = replies[0]; let score = 0;
+      for(const r of replies){
+        const s = r.k.reduce((acc,w)=> acc + (Q.includes(w)?1:0), 0);
+        if(s > score){ score = s; best = r; }
+      }
+      if(score === 0){
+        return 'Try asking about reporting, how to support a friend, or what to do right now.';
+      }
+      return best.v;
+    }
+
+    function send(){
+      const q = input.value.trim(); if(!q) return;
+      addMsg(q, 'user');
+      const a = respond(q);
+      setTimeout(()=> addMsg(a, 'bot'), 250);
+      input.value = '';
+      input.focus();
+    }
+
+    sendBtn.addEventListener('click', send);
+    input.addEventListener('keydown', (e)=>{ if(e.key==='Enter') send(); });
+  </script>
+  <style>
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.hero-card .mock img {
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.persona .media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.icon-card img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+@media (max-width: 680px) {
+  .hero-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+  </style>
+</body>
+
+</html>
